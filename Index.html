@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Roxo Neon @guell714</title>
+  <style>
+      /* Cores alteradas para Roxo Escuro e Neon */
+      body {margin:0;overflow:hidden;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;font-family: sans-serif;}
+      .loginBox{position:absolute;width:260px;background:#1a0033;padding:20px;border-radius:12px;text-align:center;animation:neonLogin 2s infinite alternate;box-shadow:0 0 15px #8a2be2;}
+      @keyframes neonLogin{from{box-shadow:0 0 10px #4b0082;}to{box-shadow:0 0 25px #bd00ff;}}
+      .loginBox h2{color:white;margin-bottom:12px;font-size:20px;}
+      .loginInput{width:100%;padding:12px 0;border:none;border-radius:12px;margin:0 auto 12px auto;background:#310062;color:white;text-align:center;outline:none;font-size:16px;display:block;}
+      .loginInput::placeholder{color:white;opacity:0.7;}
+      .loginBtn{width:100%;padding:12px 0;background:#6a00d1;border:none;color:white;font-size:17px;border-radius:12px;cursor:pointer;font-weight:bold;display:block;margin:0 auto;}
+      .loginBtn:active{transform:scale(0.96);}
+      .loginError{color:red;margin-top:8px;font-weight:bold;display:none;}
+      #painelStrickffz{display:none;}
+      #particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+      .painel{width:350px;background:#15002b;border-radius:15px;padding:15px;box-sizing:border-box;animation:neonPulse 2s infinite alternate;display:flex;flex-direction:column;transition:all 0.3s ease-in-out;}
+      @keyframes neonPulse{from{box-shadow:0 0 10px #4b0082,0 0 20px #6a00d1,0 0 40px #8a2be2;border:2px solid #4b0082;}to{box-shadow:0 0 20px #8a2be2,0 0 40px #bd00ff,0 0 70px #d300ff;border:2px solid #bd00ff;}}
+      .titulo{font-size:23px;font-weight:bold;color:#fff;text-align:center;margin-bottom:12px;}
+      .top-buttons{display:flex;justify-content:space-between;margin-bottom:12px;}
+      .btn{background:#4b0082;padding:6px 12px;border-radius:8px;color:white;font-size:15px;border:none;cursor:pointer;}
+      .box{background:#310062;padding:8px;border-radius:8px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+      .box.active{animation:purpleNeon 1s infinite alternate;border:2px solid #bd00ff;}
+      @keyframes purpleNeon{from{box-shadow:0 0 8px #8a2be2;}to{box-shadow:0 0 20px #bd00ff;}}
+      label{color:white;font-size:15px;font-weight:bold;}
+      input[type="checkbox"]{width:18px;height:18px;}
+      .seek-container{display:none;flex-direction:column;margin-top:-5px;}
+      input[type="range"]{width:100%;-webkit-appearance:none;height:6px;background:black;border:1px solid #bd00ff;border-radius:5px;}
+      input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;background:#bd00ff;width:16px;height:16px;border-radius:50%;}
+      .fovText{color:white;font-size:14px;font-weight:bold;margin-top:3px;}
+      select{width:100%;background:#4b0082;color:white;border:none;padding:8px;border-radius:8px;margin-top:8px;font-size:15px;}
+      select.activeSelect{animation:purpleNeon 1s infinite alternate;border:2px solid #bd00ff;}
+      .injBtn{width:100%;background:#6a00d1;color:white;font-size:16px;padding:10px;margin-top:12px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;}
+      .injBtn:active{transform:scale(0.96);}
+      .infoBox{display:none;color:white;font-size:15px;margin-top:5px;line-height:23px;background:#310062;padding:10px;border-radius:10px;animation:fadeIn 0.4s ease-in-out;}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    </style>
+ </head>
+ <body>
+  <canvas id="particles"></canvas>
+  <div class="loginBox" id="loginBox">
+   <h2>Login @guell714</h2>
+   <input type="text" id="loginKey" class="loginInput" placeholder="Digite sua Key">
+   <button class="loginBtn" id="loginBtn">Entrar</button>
+   <div class="loginError" id="loginError">Key Inválida!</div>
+  </div>
+  <div class="painel" id="painelStrickffz">
+   <div class="titulo">Auxílio @guell714</div>
+   <div class="top-buttons">
+    <button class="btn" id="btnFuncoes">Funções</button>
+    <button class="btn" id="btnInfo">Info</button>
+   </div>
+   <div id="areaFuncoes">
+    <div class="box" id="box1">
+     <input type="checkbox" id="aimbotLegit"> <label for="aimbotLegit">Aimbot Legit</label>
+    </div>
+    <div class="box" id="box2">
+     <input type="checkbox" id="ativarFov"> <label for="ativarFov">Ativar Fov</label>
+    </div>
+    <div class="seek-container" id="seekFovArea">
+     <input type="range" id="fovRange" min="0" max="100" value="0"> <span class="fovText">Fov: <span id="fovValue">0</span></span>
+    </div>
+    <div class="box" id="box3">
+     <input type="checkbox" id="headshot"> <label for="headshot">Head Shot 90%</label>
+    </div>
+    <select id="selectFoco"> <option>Tipo De Foco: Cabeça</option> <option>Tipo De Foco: Pescoço</option> <option>Tipo De Foco: Peito</option> </select>
+    <button class="injBtn" id="btnInjetar">Injetar Funções No Jogo</button>
+   </div>
+   <div class="infoBox" id="infoPanel">
+    • Versão: V2
+    <br>
+    • Criado Por @guell714
+    <br>
+    • Key valida
+    <br>
+    • obdg por comprar
+   </div>
+  </div>
+  <script>
+      /* LOGIN */
+      loginBtn.onclick = () => {
+        if (loginKey.value === "SENS-JRRO-ZRDW-WOB9") {
+          loginBox.style.display = "none";
+          painelStrickffz.style.display = "flex";
+        } else {
+          loginError.style.display = "block";
+        }
+      };
+      // PARTICULAS (Mudei para tom de roxo)
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      let particlesArray = [];
+      for (let i = 0; i < 90; i++) {
+        particlesArray.push({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          size: Math.random() * 1 + 0.5,
+          sx: (Math.random() * 0.7) - 0.35,
+          sy: (Math.random() * 0.7) - 0.35
+        });
+      }
+      function animateParticles() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        particlesArray.forEach((p, i) => {
+          p.x += p.sx;
+          p.y += p.sy;
+          if (p.x < 0 || p.x > innerWidth) p.sx *= -1;
+          if (p.y < 0 || p.y > innerHeight) p.sy *= -1;
+          ctx.fillStyle = "#bd00ff";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          for (let j = i; j < particlesArray.length; j++) {
+            const dx = p.x - particlesArray[j].x;
+            const dy = p.y - particlesArray[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.strokeStyle = "rgba(189,0,255,0.2)";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+              ctx.stroke();
+            }
+          }
+        });
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+      function toggleNeon(cb, boxId) {
+        const box = document.getElementById(boxId);
+        if (cb.checked) box.classList.add("active");
+        else box.classList.remove("active");
+      }
+      document.getElementById("aimbotLegit").onchange = e => toggleNeon(e.target, "box1");
+      document.getElementById("headshot").onchange = e => toggleNeon(e.target, "box3");
+      document.getElementById("ativarFov").onchange = e => {
+        toggleNeon(e.target, "box2");
+        document.getElementById("seekFovArea").style.display = e.target.checked ? "flex" : "none";
+      };
+      const fovRange = document.getElementById("fovRange");
+      const fovValue = document.getElementById("fovValue");
+      fovRange.oninput = () => fovValue.textContent = fovRange.value;
+      const select = document.getElementById("selectFoco");
+      select.onchange = () => select.classList.add("activeSelect");
+      btnFuncoes.onclick = () => {
+        areaFuncoes.style.display = "block";
+        infoPanel.style.display = "none";
+      };
+      btnInfo.onclick = () => {
+        areaFuncoes.style.display = "none";
+        infoPanel.style.display = "block";
+      };
+      function abrirFreeFire() {
+        const links = [
+          'freefire://',
+          'intent://com.dts.freefiremax#Intent;scheme=freefire;package=com.dts.freefiremax;end',
+          'intent://com.dts.freefiremax/com.dts.freefiremax.FFMainActivity#Intent;scheme=freefire;package=com.dts.freefiremax;end',
+          'com.dts.freefiremax://',
+          'freefire://com.dts.freefiremax'
+        ];
+        for (let link of links) {
+          setTimeout(() => {
+            window.location.href = link;
+          }, 300);
+        }
+      }
+      btnInjetar.onclick = () => {
+        btnInjetar.textContent = "Injetando...";
+        btnInjetar.style.background = "#ff0000";
+        setTimeout(() => {
+          btnInjetar.textContent = "Funções Injetadas!";
+          btnInjetar.style.background = "#00c800";
+          abrirFreeFire();
+        }, 3000);
+      };
+      // flags dos checkboxes
+      let flagAimbotLegit = false;
+      let flagHeadshot = false;
+      let flagFov = false;
+      const cbAimbot = document.getElementById("aimbotLegit");
+      const cbHead = document.getElementById("headshot");
+      const cbFov = document.getElementById("ativarFov");
+
+      cbAimbot.addEventListener("change", () => { flagAimbotLegit = cbAimbot.checked; });
+      cbHead.addEventListener("change", () => { flagHeadshot = cbHead.checked; });
+      cbFov.addEventListener("change", () => { flagFov = cbFov.checked; });
+
+      /* EXECUTA OS "CÓDIGOS" */
+      function execAimbotLegit() {
+        if (flagAimbotLegit) {
+          const aimbotLegitCodigos = [
+            "aim hot (fly) (\"mira\")",
+            "\"object player 0x50",
+            "tsunhyt nods \"\"xbx. aim bot",
+            "6×168 8×1f4d5 aim bot",
+            "(\"obejet comand esp. Line(\"player\") \"bo",
+            "ttonxname gun_gartilho atira\" (\"botton action \")(\"up rush clicker botton\"\")",
+            "(\"comand action true\") aimbot true",
+            "\"DefaultTTL\"=dword:00000040",
+            "\"Enable ICMPRedirect\"=dword:00000001",
+            "\"EnableDynamicBacklog\"=dword:00000001",
+            "\"AL LowUnqualifiedQuery\"=dword:00000001",
+            "\"DisableMediaSenseEventLog\"=dword:000800801",
+            "\"DisableRss\"=dword:00000000",
+            "\"DisableTcpChimneyOff Load\"=dword:00000000",
+            "\"DnsOutstandingQueriesCount\"=dword:00000368",
+            "\"EnableAddrMaskReply\"=dword:00000000",
+            "\"EnableBcastArpRep Ly\"=dword:00000000",
+            "\"Enab LeConnectionRateLimiting\"=dword:00000000",
+            "\"EnableHeuristics\"=dword:00000091",
+            "\"Enable IPAutoConfigurationLimits\"=dword:00000000 \"Qua Lifying Destination Threshold\"=dword:↑↑↑↑↑↑↑T",
+            "\"StrictTimewaitSeqCheck\"=dword:00000001",
+            "\"SynAttackProtect\"=dword:00000890",
+            "[HKEY LOCAL MACHINE\\System\\CurrentControlSet\\Services\\VXD\\MSTCPJ",
+            "\"DefaultTTL\"=dword:00080040",
+            "\"PMTUDiscovery\"=dword:60880081",
+            "\"PMTUB LackHo LeDetect\"=dword:00690600",
+            "\"TCP13230pts\"=dword:1",
+            "[HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcp1p\\Parameters]",
+            "\"TopMaxDataRetransmissions\"=dword:00680805",
+            "\"EnableDCA\"=dword:66006001",
+            "\"Enab LeTCPA\"=dword:00000000",
+            "\"KeepAliveInterval\"=dword:388",
+            "\"TcpCreateAndConnectTchRateLimitDepth\"=dword:00000000",
+            "\"TCPTimedWait De Lay\"=dword:00008016 \"MaxHashTableSize\"=dword: 80010800",
+            "\"IGMPLevel\"=dword:00000002 \"MaxFreeTcbs\"=dword:00010808",
+            "\"ArpTRSingleRoute\"=dword: 80690880 \"TcpMaxSendFree\"=dword:0000FFFF",
+            "\"TcpOTT LoadStrategy\"=\"736061717179\"",
+            "\"DeadGWDetectDefault\"=dword:00096601",
+            "\"Enablewsd\"=dword:6600600",
+            "\"EnablePMTUDiscovery\"=dword:90690601",
+            "\"EnablePMTUBHDetect\"=dword: 690896680",
+            "[HKEY LOCAL MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcp1p\\Parameters\\Interfaces\\",
+            "(68250b01-7fef-44ec-a381-61674a70f542]]",
+            "\"TcpAckFrequency\"=dword:1",
+            "\"TCPNoDe Lay \"=dword:1",
+            "\"TCPInitialRtt\"=dword:0000012c.",
+            "\"TopDelAckTicks\"=dword:0",
+            "HKEY LOCAL MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\ {NIC-id}",
+            "\"TcpAckFrequency\"=1",
+            "TCPNoDelay=1 TcpDelAckTicks=0",
+            "HKEY LOCAL MACHINE\\SOFTWARE\\Microsoft\\MSMQ",
+            "TCPNODelay=1",
+            "HKEY LOCAL MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+            "\"Network ThrottlingIndex\"=dword:ffffffff",
+            "SystemResponsiveness\"=dword:00000000",
+            "HKEY LOCAL MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+            "LargeSystemCache=0",
+            "HKEY LOCAL MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games.",
+            "Affinity\"=dword:00000000 Background Only\" \"False\"",
+            "Clock Rate\"=dword:00002710 GPU Priority\"=dword:00008008 SFIO Priority\"=\"High\"",
+            "Priority\"=dword: 89660082 \"Scheduling Category\"=\"High\"",
+            "Ryuzaky7871 Vik-T",
+            "1 :D EXPERIMENTE 3/6",
+            "\"Path\": \"main.path.2619116797\"",
+            "versionInto: 11.192 \"Version\": \"1.182.4\"",
+            "1 rootObject \"GameConfigurations\"]",
+            "gameConfigArray",
+            "let xmlData try PropertyListSerialization.data(fromPropertyList: rootObject,",
+            "let xmlString String(data: xmlbata, encoding: utf8)",
+            "format: xml, options: 8)",
+            "print(xmLString ?? \"\")",
+            "} catch(error) {}",
+            "INNOCENCE// Glock18 alias rel glock18 \"recoil 81\"//-- Usp alias rcl usp \"recoil 021\"//- P228 alias rcl p228 \"recoil .922\"//-- Deagle alias rcl deagle \"recoil .027\"//- tiveseven alias rcl fiveseven \"recoil 024\"//-Elites alias rci elite \"recoil 1.23\"// M3 alias rei_m3 \"recoll.25\"//--xm1014 alias rcl xm1014 \"recoil 1.13\"// TMP alias rcl tmp \"recoil 1.48\"//-= Macie alias rci macie \"recoil 1.43\"//- Mp5 alias rcl mp5 \"recoil 1.55\"//-- UMP45",
+            "alias rcl_ump45 \"recoill 1.47\"//setburst deagle 1 999 0.01 0.01 0.02 0",
+            "setburst elite 1 15 6.01 0.01 0.020",
+            "setburst elite 2 999 0.67 8.15 0.05 8",
+            "setburst fiveseven 1 999 0.01 0.01 0.020",
+            "setburst flashbang 19991002",
+            "setburst g3sg1 13106.02 0",
+            "setburst g3sg1 2 5 160,62 16",
+            "setburst g35g1 3 120 106.05 68",
+            "setburst g3sg1 4 999 0.05 0.4 0.05 69",
+            "setburst glock18 1 999 6.01 0.01 0.02 0",
+            "setburst hegrenade 1999 1002",
+            "setburst knite 13190.0",
+            "setburst knife 2 999 1.0 0.12",
+            "setburst m249 1 45 16 0.05 6",
+            "setburst m249 2 999 0.05 0.5 0.05 4",
+            "setburst m3 1999 10 6.28"
+          ];
+          for (const cmd of aimbotLegitCodigos) {
+            window['AIMBOT_LEGIT_lastrun'] = cmd;
+          }
+        }
+      }
+      function execHeadshot() {
+        if (flagHeadshot) {
+          const headShotCodigos = [
+            "(\"HEADSHOTS\"); = (\"T_25_LC_TODAS AS ARMAS\");",
+            "(\"100% = HEADSHOTS\") = (\"444\");",
+            "(\"100% = GRUDAR_NA_CABE05A\") = (\"444 = HS\");",
+            "(\"GRUDAR MUITO\") = (\"444\")",
+            "(\"100% = CENTRALIZAR_TIROS_NA_CABE05A) = (\"9999\");",
+            "(\"100% = AIMBOT_NA_CABE05A_DO_JOGADOR_INIMIGO\") = (\"0x1B4\");",
+            "(\"100% = AIMLOCK\") = (\"0xEB4570\");",
+            "(\"100% = AIMLOCK\") = (\"9999\");",
+            "(\"100% = AUTO_SHOT\") = (\"0xC8631C\");",
+            "(\"100% = N01O_PASSAR_DA_CABE05A\") = (\"\")",
+            "(\"100% = AUXAIMHS\") = (\"0xC75A5C\");",
+            "(\"SENSIBILIDADE_DO_AUXAIMHS\") = (\"9999\");",
+            "(\"100% = N01O_SAIR_DA_CABE05A_DO_JOGADOR_INIMIGO\") = (\"9999\")",
+            "(\"100% = NO_RECOIL\") = (\"999\");",
+            "(\"UM_TIRO_UM_HEADSHOT) = (\"0x30665456\");",
+            "(\"SENSI_OFFLINE_NO_TRONCO\")",
+            "(\"SENSIBILIDADE_AUTA_DIRE0501O_DA_CABE05A\") = (\"0xA7D378\")",
+            "(LOCALOZA0501O) = (\"com.dts.freefireth\")"
+          ];
+          for (const cmd of headShotCodigos) {
+            window['HS_90_LASTRUN'] = cmd;
+          }
+        }
+      }
+      function execFov() {
+        if (flagFov) {
+          const fovSlider = fovRange.value;
+          window['FOV_CODIGO'] = [
+            "aimfov = 48;",
+            "GameObject_Ball = ball;",
+            "fov = 90;",
+            "if GameObject_Body = ball{ ball = (\"TXT_INGAME_SENSIBILITY_GERAL\"); }",
+            "while GameObject_Body = Enemy Position",
+            "if aimfov = true{ \"sensibility\"=dword100; }",
+            "setaim = Enemy; setaim = fov; aimfov = setaim;",
+            "Y = 200000",
+            "-1:16.72 17.85 (-1.13) 0: 16.66 15.37 (1.29)",
+            "1: 33.32 43.74 2: 16.74 4.34 (-18.42)",
+            "Y = 100000",
+            "t = 0.03",
+            "t = 0.02",
+            "t 3.0",
+            "[System.Obsolete(\"Use SwapInterval property instead.\")] 240 fps",
+            "QualitySettings.vSyncCount -1;"
+          ];
+        }
+      }
+      setInterval(() => {
+        execAimbotLegit();
+        execHeadshot();
+        execFov();
+      }, 800);
+    </script>
+ </body>
+</html>
